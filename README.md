@@ -1,33 +1,40 @@
-# KREA STUDIO — Social Manager
+# KREA SOCIAL AI
 
-Application web React + Vite pour préparer et organiser les publications de plusieurs réseaux sociaux depuis un tableau de bord unique.
+KREA SOCIAL AI est le module SaaS de gestion des réseaux sociaux de KREA STUDIO.
 
 ## Réseaux ciblés
 - Instagram
 - Facebook
-- YouTube
 - TikTok
+- YouTube
 
-## Fonctionnalités de l'interface
-- Vue générale et état des comptes
-- Création de publication multi-réseaux
-- Enregistrement des brouillons et planifications dans le stockage local du navigateur (`localStorage`)
-- Conservation des contenus après actualisation, sur le même navigateur et le même appareil
-- Pages de connexions, statistiques et commentaires
+## État du prototype
+- Tableau de bord React + Vite existant.
+- Brouillons et planifications de démonstration conservés dans le stockage local du navigateur.
+- Module métier de validation des publications ajouté dans `src/lib/post-validation.js`.
+- Tests automatisés du module métier avec le runner natif Node.js.
+- Les publications ne sont pas encore envoyées aux plateformes.
+- Aucun compte social n'est encore connecté.
+- Le module de validation est raccordé au formulaire React : les brouillons et planifications passent par la validation métier avant enregistrement.
+- Les tests automatisés sont écrits, mais leur exécution CI et le build restent à confirmer.
+- Le stockage est encore local au navigateur ; il ne constitue pas une base SaaS multi-clients.
 
-## Important — état réel
-Cette version est une **maquette fonctionnelle front-end**. Les brouillons et planifications sont conservés dans le stockage local du navigateur (`localStorage`) : ils restent disponibles après actualisation, sur le même navigateur et le même appareil. Ils ne sont pas synchronisés entre appareils et ne sont pas envoyés aux plateformes. Aucun compte social n'est connecté. Les statistiques et commentaires ne sont pas encore récupérés. N'enregistrez pas de mots de passe, de jetons d'accès ni d'autres secrets dans cette maquette.
+## Sécurité et limites
+Ne stockez jamais de mots de passe, de jetons OAuth ou de clés API dans le navigateur, dans `localStorage`, ni dans le dépôt Git. Les connexions sociales devront utiliser OAuth officiel et conserver les secrets côté serveur. Chaque client devra être isolé des autres. Les autorisations de publication, statistiques et commentaires dépendent des API et des validations de chaque plateforme.
 
-Pour activer la publication automatique, il faudra construire un backend sécurisé, enregistrer les applications développeur officielles de chaque plateforme, implémenter OAuth, stocker les jetons côté serveur, respecter les autorisations et restrictions des API, puis ajouter une file de tâches planifiées. Les secrets ne doivent jamais être placés dans le code front-end.
+Aucune base Supabase existante ne doit être réutilisée sans autorisation explicite. Le backend de production devra utiliser un projet dédié à KREA.
 
-## Démarrer
+## Développement local
 ```bash
 npm install
 npm run dev
 ```
 
-## Production
+## Vérifications
 ```bash
+npm test
 npm run build
-npm run preview
 ```
+
+## Statut
+Ce dépôt contient un prototype en cours de développement. Le mode aperçu n'est pas un service de publication automatique.

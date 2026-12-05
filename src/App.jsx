@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { createSocialPost } from './lib/post-validation.js'
 import {
   Activity, BarChart3, CalendarDays, Check, ChevronDown, Clock3,
   Facebook, FileText, HelpCircle, Home, Instagram, Layers3, Link2,
@@ -72,32 +73,25 @@ function App() {
   }
 
   function savePost(status) {
-    if (!content.trim()) {
-      setNotice('Ajoutez un texte avant d’enregistrer votre publication.')
-      return
+    try {
+      const post = createSocialPost({
+        content,
+        status,
+        channels: selectedChannels,
+        scheduledAt,
+      })
+      setPosts(current => [post, ...current])
+      setContent('')
+      setScheduledAt('')
+      setMediaName('')
+      setNotice(status === 'scheduled'
+        ? 'Publication enregistrée dans le calendrier de démonstration. Aucun réseau n’a reçu le contenu.'
+        : 'Brouillon enregistré dans cette session.')
+      setPage(status === 'scheduled' ? 'calendar' : 'overview')
+    } catch (error) {
+      const firstError = error?.details?.[0]
+      setNotice(firstError?.message || 'Impossible d’enregistrer cette publication. Vérifiez les informations.')
     }
-    if (status === 'scheduled' && (!scheduledAt || new Date(scheduledAt) <= new Date())) {
-      setNotice('Choisissez une date et une heure dans le futur.')
-      return
-    }
-    if (status === 'scheduled' && selectedChannels.length === 0) {
-      setNotice('Sélectionnez au moins un réseau social.')
-      return
-    }
-    setPosts(current => [{
-      id: Date.now(),
-      content: content.trim(),
-      date: status === 'scheduled' ? new Date(scheduledAt).toISOString() : new Date().toISOString(),
-      channels: status === 'scheduled' ? [...selectedChannels] : [],
-      status,
-    }, ...current])
-    setContent('')
-    setScheduledAt('')
-    setMediaName('')
-    setNotice(status === 'scheduled'
-      ? 'Publication enregistrée dans le calendrier de démonstration. Aucun réseau n’a reçu le contenu.'
-      : 'Brouillon enregistré dans cette session.')
-    setPage(status === 'scheduled' ? 'calendar' : 'overview')
   }
 
   function openConnection(channelName) {
