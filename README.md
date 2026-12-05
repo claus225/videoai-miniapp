@@ -15,7 +15,9 @@ KREA SOCIAL AI est le module SaaS de gestion des réseaux sociaux de KREA STUDIO
 - Tests automatisés du module métier avec le runner natif Node.js.
 - Les publications ne sont pas encore envoyées aux plateformes.
 - Aucun compte social n'est encore connecté.
-- Le module de validation doit encore être raccordé à l'interface puis au backend SaaS.
+- Le module de validation est raccordé au formulaire React : les brouillons et planifications passent par la validation métier avant enregistrement.
+- Les tests automatisés sont écrits, mais leur exécution CI et le build restent à confirmer.
+- Le stockage est encore local au navigateur ; il ne constitue pas une base SaaS multi-clients.
 
 ## Sécurité et limites
 Ne stockez jamais de mots de passe, de jetons OAuth ou de clés API dans le navigateur, dans `localStorage`, ni dans le dépôt Git. Les connexions sociales devront utiliser OAuth officiel et conserver les secrets côté serveur. Chaque client devra être isolé des autres. Les autorisations de publication, statistiques et commentaires dépendent des API et des validations de chaque plateforme.
